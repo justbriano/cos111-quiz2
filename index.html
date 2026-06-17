@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COS 111 Exam Prep V2 - 80 New Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        body { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+    <div id="app" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
+        <!-- Content rendered here -->
+    </div>
+
+    <script>
+        // ══════════ THE NEW 80-QUESTION DATABASE (VERSION 2) ══════════
+        const Q = [
+            // --- SECTION 1: Algorithms ---
+            { s: "Algorithms", q: "While an algorithm is a step-by-step procedure, how does it differ from a computer program?", o: ["An algorithm must be written in Python", "An algorithm is language-independent and conceptual", "A program does not require logic", "An algorithm runs directly on the CPU"], a: 1, e: "Algorithms are conceptual, logical designs. Programs are algorithms translated into a specific programming language." },
+            { s: "Algorithms", q: "If an algorithm tells you to 'Compute the sum of X and Y', this satisfies which property of a good algorithm?", o: ["Finiteness", "Simple and Executable", "Generalised", "Unambiguous"], a: 1, e: "Computing a sum is a basic, possible operation that a computer can execute." },
+            { s: "Algorithms", q: "Why is 'finiteness' a critical property of an algorithm?", o: ["To ensure it uses infinite memory", "To guarantee that the solution process eventually stops", "To allow it to be written in C++", "To make the flowchart look smaller"], a: 1, e: "If an algorithm isn't finite, it creates an infinite loop and crashes or freezes the system." },
+            { s: "Algorithms", q: "An algorithm calculates the square root of ONLY the number 4. Which property of a good algorithm does this violate?", o: ["Generalised", "Finite", "Executable", "Unambiguous"], a: 0, e: "It violates generalization. A good algorithm should calculate the square root for a general variable 'N', not just one hardcoded number." },
+            { s: "Algorithms", q: "What is the primary role of an algorithm in the problem-solving process?", o: ["To debug syntax errors", "To compile the code faster", "To provide a clear, logical path to the solution before coding", "To upgrade hardware efficiency"], a: 2, e: "Algorithms are the planning phase. They map out the logic before any actual coding begins." },
+            { s: "Algorithms", q: "Which of these is NOT a core concept of computing?", o: ["Input and Output", "Sequential execution", "Decision making", "Random guessing"], a: 3, e: "Computing relies on deterministic logic, sequences, iteration, and decision-making, not random guessing." },
+            { s: "Algorithms", q: "If an instruction in an algorithm says 'Do something with the data', which property does it violate?", o: ["Finiteness", "Unambiguous", "Executable", "Generalised"], a: 1, e: "It violates the 'unambiguous' property because 'do something' is unclear and open to interpretation." },
+            { s: "Algorithms", q: "According to your notes, an algorithm should be written to reduce what?", o: ["File sizes", "Errors during the coding phase", "The need for a compiler", "Network latency"], a: 1, e: "Planning the logic beforehand drastically reduces logical errors when the actual coding starts." },
+            { s: "Algorithms", q: "What does 'I/O' stand for in the context of algorithms?", o: ["Iterative / Output", "Input / Output", "Integer / Object", "Internal / Operator"], a: 1, e: "I/O refers to Input (data given to the algorithm) and Output (the result it produces)." },
+            { s: "Algorithms", q: "Is an algorithm tied to the hardware of a specific computer?", o: ["Yes, algorithms only work on specific CPUs", "No, algorithms are mathematical and logical constructs", "Yes, it depends on the RAM", "Only if it is a flowchart"], a: 1, e: "Algorithms exist independently of computer hardware and software." },
+
+            // --- SECTION 2: Problem Solving ---
+            { s: "Problem Solving", q: "Calculating the weekly payroll for 100 employees using a fixed formula is an example of what type of problem?", o: ["Non-routine problem", "Routine problem", "Unsolvable problem", "Heuristic problem"], a: 1, e: "Routine problems have known, established, and repetitive solution paths." },
+            { s: "Problem Solving", q: "Designing a system to navigate a rover on an unexplored part of Mars is best described as a:", o: ["Routine problem", "Non-routine problem", "Top-Down problem", "Sequential problem"], a: 1, e: "Non-routine problems do not have pre-established procedural answers and require novel problem-solving." },
+            { s: "Problem Solving", q: "The 'Top-Down Approach' is also synonymous with which concept?", o: ["Stepwise refinement", "Bottom-Up design", "Syntax debugging", "Infinite iteration"], a: 0, e: "Top-Down approach involves stepwise refinement: taking a big problem and refining it into smaller steps." },
+            { s: "Problem Solving", q: "In the Divide and Conquer method, what happens to the sub-problems once they are solved?", o: ["They are discarded", "They are combined to form the solution to the original main problem", "They are converted to hardware", "They are stored in a database forever"], a: 1, e: "Divide and Conquer solves small pieces independently, then merges their solutions together." },
+            { s: "Problem Solving", q: "Which skill involves the 'ability to break down parts'?", o: ["Typing proficiency", "Problem-solving and critical thinking", "Compiling", "Database management"], a: 1, e: "Analytical thinking requires dissecting a massive problem into manageable components." },
+            { s: "Problem Solving", q: "Why is patience listed as a critical requirement for problem-solving?", o: ["Because computers are slow", "Because finding logical bugs and testing solutions takes time", "Because the internet might disconnect", "Because compilers pause randomly"], a: 1, e: "Problem-solving is rarely an instant process; identifying edge cases requires sustained effort." },
+            { s: "Problem Solving", q: "Which approach focuses heavily on identifying the 'Main Module' first?", o: ["Bottom-Up", "Object-Oriented", "Top-Down Approach", "Iterative Approach"], a: 2, e: "Top-down starts at the absolute top (the Main Module) before branching downwards." },
+            { s: "Problem Solving", q: "If you write a single, massive block of code to do 50 different things, you are violating the principle of:", o: ["Iteration", "Modularity", "Conditional logic", "Generalization"], a: 1, e: "Modularity encourages separating different tasks into independent modules or functions." },
+            { s: "Problem Solving", q: "What is a 'Module' in computing?", o: ["A physical RAM stick", "A self-contained block of code designed to do a single specific task", "A type of flowchart", "A low-level language"], a: 1, e: "Modules (or functions) organize reusable code into isolated, related actions." },
+            { s: "Problem Solving", q: "Which problem-solving phase comes immediately BEFORE writing the code?", o: ["Debugging", "Testing", "Algorithm / Flowchart Design", "Compilation"], a: 2, e: "You must design the algorithm and flowchart before writing a single line of code." },
+
+            // --- SECTION 3: Flowcharts ---
+            { s: "Flowcharts", q: "What is the primary advantage of a flowchart over pseudocode?", o: ["It runs faster", "It uses strict syntax", "It provides a clear visual map of the logic", "It can be compiled directly"], a: 2, e: "Flowcharts are visual, making it easier for humans to track complex logical branches at a glance." },
+            { s: "Flowcharts", q: "A diamond symbol in a flowchart containing 'Age >= 18' will result in how many outgoing flowlines?", o: ["One", "Two (e.g., Yes and No)", "Three", "Zero"], a: 1, e: "A condition always splits the flow based on a True/False (Yes/No) evaluation." },
+            { s: "Flowcharts", q: "If you need to indicate that a flowchart continues on the next page, what symbol is used?", o: ["A small circle (Connector)", "A large square", "A diamond", "A parallelogram"], a: 0, e: "On-page and off-page connectors (circles or home-plate shapes) link split flowcharts." },
+            { s: "Flowcharts", q: "Inside which flowchart symbol would you write 'Read Student_Name'?", o: ["Oval", "Rectangle", "Parallelogram", "Diamond"], a: 2, e: "Reading data is an Input operation, which requires a Parallelogram." },
+            { s: "Flowcharts", q: "Inside which flowchart symbol would you write 'Total = Price + Tax'?", o: ["Diamond", "Oval", "Rectangle", "Parallelogram"], a: 2, e: "Calculations and assignments are Processes, which go inside Rectangles." },
+            { s: "Flowcharts", q: "What dictates the sequence of events in a flowchart?", o: ["The size of the shapes", "Alphabetical order of text", "Flowlines (Arrows)", "Color coding"], a: 2, e: "Directional arrows explicitly define the path of execution." },
+            { s: "Flowcharts", q: "Can a flowchart have more than one 'Start' symbol?", o: ["Yes, for complex programs", "No, an algorithm must have exactly one defined starting point", "Yes, if it has multiple inputs", "Only in object-oriented programs"], a: 1, e: "An algorithm is sequential and must have a single, unambiguous starting point." },
+            { s: "Flowcharts", q: "In a loop on a flowchart, what happens to the flowline?", o: ["It ends the program", "It branches off the page", "It points backwards to a previous step in the process", "It turns into a dashed line"], a: 2, e: "Loops are visually represented by an arrow looping back to an earlier symbol." },
+            { s: "Flowcharts", q: "Which symbol signifies the termination of a flowchart?", o: ["Rectangle", "Oval with 'Stop' or 'End'", "Diamond", "Double Arrow"], a: 1, e: "The terminal symbol (oval) is used for both Start and End." },
+            { s: "Flowcharts", q: "What is a limitation of flowcharts?", o: ["They are impossible to read", "They cannot show decisions", "They can become massive and unwieldy for very large, complex software", "They require a specific operating system"], a: 2, e: "For massive software systems, flowcharts become too large and confusing, which is where pseudocode helps." },
+
+            // --- SECTION 4: Pseudocode ---
+            { s: "Pseudocode", q: "Which statement is true about the syntax of pseudocode?", o: ["It must be compiled before reading", "It follows the exact syntax of C++", "It has no strict, universal standard and uses plain English", "It is case-sensitive"], a: 2, e: "Pseudocode is an informal convention designed for human readability, not machine execution." },
+            { s: "Pseudocode", q: "If you want to store the value 10 in a variable called 'Score', how might you write this in pseudocode?", o: ["COMPUTE Score", "SET Score TO 10", "IF Score = 10", "OUTPUT Score"], a: 1, e: "Keywords like SET or INIT are commonly used in pseudocode for assigning values." },
+            { s: "Pseudocode", q: "Which structure is used in pseudocode to execute a block of code only if a specific requirement is met?", o: ["IF...THEN", "WHILE...DO", "REPEAT...UNTIL", "START...END"], a: 0, e: "IF...THEN is the standard conditional structure." },
+            { s: "Pseudocode", q: "What is the purpose of indentation in pseudocode?", o: ["To satisfy the compiler", "To make it look like Python", "To clearly show which statements belong inside loops or conditions", "To increase file size"], a: 2, e: "Indentation visually groups blocks of logic together, making it easier to read." },
+            { s: "Pseudocode", q: "To output the text 'Game Over', which keyword is best?", o: ["READ", "INPUT", "PRINT or DISPLAY", "CALCULATE"], a: 2, e: "PRINT, DISPLAY, or OUTPUT are used to push information to the user." },
+            { s: "Pseudocode", q: "Which keyword implies a mathematical operation in pseudocode?", o: ["COMPUTE or CALCULATE", "PRINT", "READ", "IF"], a: 0, e: "COMPUTE explicitly denotes that a mathematical process is occurring." },
+            { s: "Pseudocode", q: "A pseudocode block reads:\n1. READ X\n2. READ Y\n3. SUM = X + Y\nThis is an example of which approach?", o: ["Iterative", "Conditional", "Sequential", "Object-Oriented"], a: 2, e: "The instructions execute one after another linearly, which is sequential." },
+            { s: "Pseudocode", q: "How would you express a 'Divide and Conquer' sub-module in pseudocode?", o: ["Using a CALL statement to execute a separate function", "Using a STOP statement", "Using a WHILE loop", "Using an IF statement"], a: 0, e: "You can CALL separate modules (functions) to keep the main pseudocode clean." },
+            { s: "Pseudocode", q: "What does 'REPEAT... UNTIL' signify in pseudocode?", o: ["A sequential step", "An infinite loop", "A conditional statement", "An iterative loop that runs until a condition is met"], a: 3, e: "REPEAT...UNTIL is a classic iterative structure (a post-test loop)." },
+            { s: "Pseudocode", q: "Pseudocode acts as a bridge between:", o: ["Hardware and Software", "Human language and Programming languages", "Compilers and Interpreters", "Input and Output"], a: 1, e: "It bridges the gap by organizing human thoughts into a logical, code-like structure." },
+
+            // --- SECTION 5: Programming Logic & Approaches ---
+            { s: "Programming Logic", q: "If an algorithm requires checking a password before granting access, which approach is mandatory?", o: ["Sequential", "Conditional", "Iterative", "Routine"], a: 1, e: "Checking a password requires a Decision (IF password matches THEN grant access)." },
+            { s: "Programming Logic", q: "To sum a series of positive integers until the user enters a negative number, which approach is required?", o: ["Iterative", "Only Sequential", "Top-down module only", "Divide and Conquer"], a: 0, e: "Repeating the summing action 'until' a condition is met requires iteration (a loop)." },
+            { s: "Programming Logic", q: "A 'Scenario-based problem' in your syllabus often requires combining which two approaches?", o: ["Hardware and Software", "Iteration (Loops) and Conditional (Decisions)", "Top-down and Bottom-up", "Low-level and High-level"], a: 1, e: "Most real-world scenarios (like grading 50 students) require looping through data and making decisions." },
+            { s: "Programming Logic", q: "What happens if a Conditional IF statement evaluates to False?", o: ["The program crashes", "The code inside the IF block is executed", "The code inside the IF block is skipped", "The algorithm loops infinitely"], a: 2, e: "If the condition is False, the program skips that block and moves to the next part (or the ELSE block)." },
+            { s: "Programming Logic", q: "In an iterative approach, what is an 'Infinite Loop'?", o: ["A loop that finishes instantly", "A loop whose exit condition is never met, causing it to run forever", "A loop that has no code inside it", "A feature of Python"], a: 1, e: "An infinite loop is usually a logical error where the loop condition never becomes False." },
+            { s: "Programming Logic", q: "Which control structure naturally supports 'falling through' step 1 to step 2 to step 3?", o: ["Sequential", "Iterative", "Conditional", "Modular"], a: 0, e: "Sequential flow simply executes lines from top to bottom." },
+            { s: "Programming Logic", q: "What is an 'ELSE' statement used for?", o: ["To start a loop", "To provide an alternative action if the IF condition is False", "To import a module", "To declare a variable"], a: 1, e: "ELSE catches any condition that the IF statement did not meet." },
+            { s: "Programming Logic", q: "To calculate Simple Interest, you just apply the formula SI = P*R*T/100. This is fundamentally a:", o: ["Conditional problem", "Iterative problem", "Sequential problem", "Object-oriented problem"], a: 2, e: "It requires no looping or branching. You get inputs, apply the formula, and output the result." },
+            { s: "Programming Logic", q: "To find the maximum of three numbers, you must compare them. This requires:", o: ["Iteration", "Sequential processing only", "Conditional Logic (IF/ELSE)", "A Database"], a: 2, e: "Comparing values (IF A > B) fundamentally relies on conditionals." },
+            { s: "Programming Logic", q: "Which of the following is true about combining approaches?", o: ["You can only use one approach per program", "You can nest loops inside conditions, and conditions inside loops", "Sequential code cannot exist inside a loop", "Iterative code cannot contain sequential steps"], a: 1, e: "Complex algorithms freely mix sequential, conditional, and iterative blocks." },
+
+            // --- SECTION 6: Translators & Languages ---
+            { s: "Translators", q: "What is the raw code written by a human programmer called?", o: ["Object Code", "Machine Code", "Source Code", "Executable Code"], a: 2, e: "Source code is the human-readable text written in a high-level language." },
+            { s: "Translators", q: "What is the output generated by a compiler called?", o: ["Source Code", "Pseudocode", "Machine / Object Code", "Assembly Code"], a: 2, e: "Translators convert Source Code into Machine Code (1s and 0s) for the CPU." },
+            { s: "Translators", q: "If your program has 1000 lines, and line 50 has an error, what will an Interpreter do?", o: ["Refuse to run the program at all", "Run lines 1-49, then crash at line 50", "Skip line 50 and run the rest", "Automatically fix line 50"], a: 1, e: "Interpreters translate and execute simultaneously, so they run until they hit the error." },
+            { s: "Translators", q: "If your program has 1000 lines, and line 50 has an error, what will a Compiler do?", o: ["Run lines 1-49 and stop", "Skip line 50", "Refuse to generate the executable until the syntax error is fixed", "Ignore the error"], a: 2, e: "Compilers check the entire program before execution. If there's an error, it fails to compile." },
+            { s: "Translators", q: "Which translator is generally faster at execution time (once translated)?", o: ["Interpreter", "Compiler", "Assembler", "They are equal"], a: 1, e: "Compiled code is faster because it's already translated into machine code before running." },
+            { s: "Languages", q: "Which generation of languages uses mnemonic codes like 'ADD', 'MOV', and 'SUB'?", o: ["First Generation (Machine)", "Second Generation (Assembly)", "Third Generation (High-Level)", "Fourth Generation (SQL)"], a: 1, e: "Assembly language uses mnemonics to represent machine instructions." },
+            { s: "Languages", q: "Why is Machine Language difficult for humans to write?", o: ["It requires an internet connection", "It consists entirely of binary numbers (1s and 0s)", "It is heavily object-oriented", "It uses long English paragraphs"], a: 1, e: "Machine language is pure binary, making it extremely difficult to read, write, and debug." },
+            { s: "Languages", q: "A 'Syntax Error' is equivalent to:", o: ["A logic flaw in your math", "A hardware failure", "A grammatical mistake in the programming language", "A virus"], a: 2, e: "Syntax errors occur when you violate the spelling, punctuation, or structure rules of the language." },
+            { s: "Languages", q: "A program runs perfectly but gives the wrong mathematical result. This is a:", o: ["Syntax Error", "Compile Error", "Logical Error", "Translation Error"], a: 2, e: "Logical errors mean the code is perfectly legal, but the algorithm's logic is flawed." },
+            { s: "Translators", q: "Which translator requires the source code to be present every time the user runs the program?", o: ["Compiler", "Assembler", "Interpreter", "Linker"], a: 2, e: "Interpreters do not save an executable file; they re-translate the source code every time it runs." },
+
+            // --- SECTION 7: Python Basics ---
+            { s: "Python Basics", q: "What does it mean that Python is 'Open Source'?", o: ["The code cannot be modified by users", "The underlying source code of Python is publicly available to view, modify, and distribute", "It can only open source files", "It costs money for enterprise use"], a: 1, e: "Open Source means the community can contribute to and modify the language freely." },
+            { s: "Python Basics", q: "In Python, how do you define a string variable?", o: ["string name = 'John'", "name = 'John'", "String name := 'John'", "char name[] = 'John'"], a: 1, e: "Python is dynamically typed; you don't declare the type. Just use name = 'John'." },
+            { s: "Python Basics", q: "What is the correct syntax to output the word 'Hello' in Python?", o: ["echo 'Hello'", "print('Hello')", "System.out.println('Hello')", "printf('Hello')"], a: 1, e: "Python uses the built-in print() function." },
+            { s: "Python Basics", q: "By default, what data type does the `input()` function return in Python?", o: ["Integer", "Float", "String", "Boolean"], a: 2, e: "Everything typed into input() is captured as a text String until you convert it." },
+            { s: "Python Basics", q: "If you want the user to input their age for a calculation, what must you do?", o: ["age = int(input('Age: '))", "age = input('Age: ')", "age = str(input('Age: '))", "age = float('Age: ')"], a: 0, e: "You must cast the string input into an integer using int()." },
+            { s: "Python Basics", q: "What is the purpose of the '#' symbol in Python?", o: ["To declare a variable", "To write a comment that the interpreter will ignore", "To include a library", "To perform exponentiation"], a: 1, e: "Comments start with # and are used for human documentation." },
+            { s: "Python Basics", q: "Which formatting method allows you to embed variables directly inside a string using curly braces {}?", o: ["Concatenation", "f-strings (Formatted string literals)", "c-strings", "Modulo formatting"], a: 1, e: "Adding an 'f' before the string (e.g., f'Hello {name}') allows variable embedding." },
+            { s: "Python Basics", q: "Is Python case-sensitive? (e.g., are 'Age' and 'age' the same variable?)", o: ["No, they are the same", "Yes, Python treats 'Age' and 'age' as completely different variables", "Only for functions", "Only on Linux"], a: 1, e: "Python is strictly case-sensitive." },
+            { s: "Python Basics", q: "Which characteristic makes Python 'Platform Independent'?", o: ["It only runs on the web", "Python code written on Windows can run on Mac and Linux without modification", "It requires specialized hardware", "It compiles to a Windows .exe file directly"], a: 1, e: "The Python interpreter is available on all major OS, allowing the same script to run anywhere." },
+            { s: "Python Basics", q: "What does the `type()` function do in Python?", o: ["Types text automatically", "Returns the data type of a given variable (e.g., int, str, float)", "Converts a variable to text", "Checks for syntax errors"], a: 1, e: "type(x) tells you what class/data type x belongs to." },
+
+            // --- SECTION 8: Python Operators & OOP ---
+            { s: "Python Operators", q: "What is the output of `15 % 4` in Python?", o: ["3.75", "3", "12", "4"], a: 1, e: "15 divided by 4 is 3, with a remainder of 3. The modulo operator (%) returns the remainder." },
+            { s: "Python Operators", q: "What is the output of `2 ** 4` in Python?", o: ["8", "16", "6", "24"], a: 1, e: "The ** operator is exponentiation. 2 to the power of 4 is 16." },
+            { s: "Python Operators", q: "What is the output of `7 // 2` in Python?", o: ["3.5", "3", "4", "1"], a: 1, e: "Floor division (//) divides and drops the decimal part. 7/2 is 3.5, floored is 3." },
+            { s: "Python Operators", q: "What does the expression `(5 > 3) and (10 < 5)` evaluate to?", o: ["True", "False", "Error", "None"], a: 1, e: "True AND False evaluates to False. Both sides must be True for 'and' to pass." },
+            { s: "Python Operators", q: "Which operator checks if two values are NOT equal in Python?", o: ["<>", "!==", "!=", "not="], a: 2, e: "The exclamation mark and equals sign (!=) represent 'not equal to'." },
+            { s: "OOP", q: "In Object-Oriented Programming, a 'Class' is best described as:", o: ["A specific piece of data", "A blueprint or template for creating objects", "A built-in Python function", "A syntax error"], a: 1, e: "A Class is a blueprint (e.g., 'Car blueprint'), and Objects are instances of that blueprint (e.g., 'My Toyota')." },
+            { s: "OOP", q: "Which OOP principle allows a 'Dog' class to inherit traits from an 'Animal' class?", o: ["Polymorphism", "Encapsulation", "Inheritance", "Abstraction"], a: 2, e: "Inheritance allows a child class to absorb attributes and methods from a parent class." },
+            { s: "Software", q: "Which of the following is considered a 'General Purpose Software Package'?", o: ["A custom payroll system for one specific bank", "Microsoft Excel", "A motherboard BIOS", "A printer driver"], a: 1, e: "General-purpose software (like Excel, Word, Chrome) is built for the mass market to do various common tasks." },
+            { s: "Software", q: "What is the primary difference between Systems Software (like an OS) and Application Software?", o: ["Systems software manages the hardware, Application software does tasks for the user", "Application software manages hardware", "Systems software is always free", "There is no difference"], a: 0, e: "Systems software (Windows, drivers) runs the computer. Apps (Word, Games) serve the user." },
+            { s: "OOP vs Structured", q: "Why is OOP often preferred over Structured Programming for very large, complex applications?", o: ["It runs faster on CPUs", "It naturally organizes code into manageable, real-world objects and promotes massive code reuse", "It does not require a translator", "It prevents logical errors entirely"], a: 1, e: "OOP's use of classes, inheritance, and encapsulation makes managing massive codebases much easier." }
+        ];
+
+        // ══════════ APP STATE & LOGIC ══════════
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let hasAnswered = false;
+        let userAnswers = []; 
+
+        const appDiv = document.getElementById('app');
+
+        function init() { renderStartScreen(); }
+
+        function renderStartScreen() {
+            appDiv.innerHTML = `
+                <div class="text-center py-12 px-4 transition-opacity duration-500">
+                    <div class="mb-8 inline-block bg-indigo-100 text-indigo-600 p-4 rounded-full">
+                        <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,88Zm0,48a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,136Zm0,48a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,184Z"></path></svg>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 mb-6 tracking-tight">COS 111 Master Quiz - V2</h1>
+                    <p class="text-lg text-slate-500 mb-10 max-w-xl mx-auto leading-relaxed">
+                        Welcome to Version 2! Here is a completely new set of 80 questions to test the depths of your knowledge. Same topics, deeper concepts. Let's conquer this exam.
+                    </p>
+                    <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition transform hover:-translate-y-1 hover:shadow-xl text-lg w-full md:w-auto">
+                        Start Version 2 Practice
+                    </button>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            hasAnswered = false;
+            selectedOption = null;
+            const q = Q[currentQuestionIndex];
+            const progress = (currentQuestionIndex / Q.length) * 100;
+
+            appDiv.innerHTML = `
+                <div class="flex justify-between items-end mb-4">
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3">${q.s}</span>
+                        <h2 class="text-2xl font-bold text-slate-800">Question ${currentQuestionIndex + 1} <span class="text-slate-400 text-lg font-normal">of ${Q.length}</span></h2>
+                    </div>
+                    <div class="text-sm font-bold text-slate-500 bg-slate-100 px-4 py-2 rounded-lg">Score: ${score}</div>
+                </div>
+
+                <div class="w-full bg-slate-100 rounded-full h-2.5 mb-8 overflow-hidden">
+                  <div class="bg-indigo-500 h-2.5 rounded-full transition-all duration-500 ease-out" style="width: ${progress}%"></div>
+                </div>
+
+                <div class="mb-8">
+                    <p class="text-xl md:text-2xl text-slate-800 font-medium leading-relaxed mb-6">${q.q}</p>
+                    <div class="space-y-3" id="options-container">
+                        ${q.o.map((opt, index) => `
+                            <button onclick="handleOptionSelect(${index})" id="opt-${index}" class="w-full text-left p-4 md:p-5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all duration-200 font-medium text-slate-700 relative overflow-hidden group focus:outline-none">
+                                <div class="flex items-center">
+                                    <span class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 bg-slate-100 border border-slate-300 rounded-full text-sm font-bold mr-4 text-slate-600 transition-colors group-hover:border-indigo-400 group-hover:text-indigo-600">${String.fromCharCode(65 + index)}</span>
+                                    <span>${opt}</span>
+                                </div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div id="feedback-container" class="hidden mb-8 transform transition-all duration-300 translate-y-4 opacity-0"></div>
+
+                <div class="flex justify-end border-t border-slate-100 pt-6">
+                    <button id="action-btn" onclick="submitAnswer()" class="bg-slate-300 text-slate-500 font-bold py-3 px-8 rounded-xl cursor-not-allowed transition-colors" disabled>
+                        Check Answer
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleOptionSelect(index) {
+            if (hasAnswered) return;
+            selectedOption = index;
+
+            for(let i=0; i<4; i++) {
+                const btn = document.getElementById(`opt-${i}`);
+                if(!btn) continue;
+                btn.classList.remove('border-indigo-500', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                btn.classList.add('border-slate-200');
+                const badge = btn.querySelector('span');
+                badge.classList.remove('bg-indigo-500', 'text-white', 'border-indigo-500');
+                badge.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-300');
+            }
+
+            const selectedBtn = document.getElementById(`opt-${index}`);
+            selectedBtn.classList.remove('border-slate-200');
+            selectedBtn.classList.add('border-indigo-500', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+            const badge = selectedBtn.querySelector('span');
+            badge.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-300');
+            badge.classList.add('bg-indigo-500', 'text-white', 'border-indigo-500');
+
+            const actionBtn = document.getElementById('action-btn');
+            actionBtn.disabled = false;
+            actionBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            actionBtn.classList.add('bg-slate-800', 'hover:bg-slate-900', 'text-white', 'shadow-md');
+        }
+
+        function submitAnswer() {
+            if (hasAnswered) {
+                currentQuestionIndex++;
+                if (currentQuestionIndex >= Q.length) renderResultsScreen();
+                else renderQuestion();
+                return;
+            }
+
+            hasAnswered = true;
+            const q = Q[currentQuestionIndex];
+            const isCorrect = (selectedOption === q.a);
+            if (isCorrect) score++;
+
+            userAnswers.push({ selectedOption: selectedOption, isCorrect: isCorrect });
+
+            for(let i=0; i<4; i++) {
+                const btn = document.getElementById(`opt-${i}`);
+                const badge = btn.querySelector('span');
+                
+                btn.classList.remove('hover:border-indigo-400', 'hover:bg-indigo-50', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (i === q.a) {
+                    btn.classList.remove('border-slate-200', 'border-indigo-500', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    btn.classList.add('border-green-500', 'bg-green-50', 'ring-2', 'ring-green-100');
+                    badge.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-300', 'bg-indigo-500');
+                    badge.classList.add('bg-green-500', 'text-white', 'border-green-500');
+                } else if (i === selectedOption && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'border-indigo-500', 'bg-indigo-50', 'ring-2', 'ring-indigo-200');
+                    btn.classList.add('border-red-500', 'bg-red-50');
+                    badge.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-300', 'bg-indigo-500');
+                    badge.classList.add('bg-red-500', 'text-white', 'border-red-500');
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            }
+
+            const feedbackBox = document.getElementById('feedback-container');
+            feedbackBox.classList.remove('hidden');
+            void feedbackBox.offsetWidth; 
+            feedbackBox.classList.remove('translate-y-4', 'opacity-0');
+            
+            feedbackBox.innerHTML = `
+                <div class="p-5 rounded-xl border-l-4 shadow-sm ${isCorrect ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}">
+                    <div class="flex items-center mb-2">
+                        ${isCorrect 
+                            ? `<svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                               <span class="font-bold text-green-800 text-lg">Correct!</span>`
+                            : `<svg class="w-6 h-6 text-red-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                               <span class="font-bold text-red-800 text-lg">Incorrect!</span>`
+                        }
+                    </div>
+                    <p class="${isCorrect ? 'text-green-800' : 'text-red-800'} text-base font-medium">${q.e}</p>
+                </div>
+            `;
+
+            const actionBtn = document.getElementById('action-btn');
+            actionBtn.innerText = (currentQuestionIndex === Q.length - 1) ? 'Finish Quiz' : 'Next Question ➔';
+            actionBtn.classList.remove('bg-slate-800', 'hover:bg-slate-900');
+            actionBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        }
+
+        function renderResultsScreen() {
+            const percentage = Math.round((score / Q.length) * 100);
+            let gradeIcon, gradeColor, message;
+
+            if (percentage >= 70) {
+                gradeColor = 'text-green-600';
+                message = "Stellar performance! You've mastered these concepts.";
+                gradeIcon = `<svg class="w-20 h-20 mx-auto text-green-500 mb-4" fill="currentColor" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg>`;
+            } else if (percentage >= 50) {
+                gradeColor = 'text-amber-500';
+                message = "Solid effort. Pay close attention to the explanations for the ones you missed.";
+                gradeIcon = `<svg class="w-20 h-20 mx-auto text-amber-500 mb-4" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"></path></svg>`;
+            } else {
+                gradeColor = 'text-red-500';
+                message = "You might need a bit more review. Read through the answers carefully!";
+                gradeIcon = `<svg class="w-20 h-20 mx-auto text-red-500 mb-4" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm37.66-133.66a8,8,0,0,1,0,11.32L139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35A8,8,0,0,1,165.66,82.34Z"></path></svg>`;
+            }
+
+            let html = `
+                <div class="text-center py-6 animate-fade-in">
+                    ${gradeIcon}
+                    <h2 class="text-4xl font-bold text-slate-800 mb-2">Version 2 Complete!</h2>
+                    <p class="text-slate-500 mb-8 text-lg">${message}</p>
+
+                    <div class="flex flex-col items-center justify-center mb-10">
+                        <div class="text-7xl font-extrabold ${gradeColor} mb-2">${score} <span class="text-3xl text-slate-300 font-medium">/ ${Q.length}</span></div>
+                        <div class="text-2xl font-bold text-slate-700 bg-slate-100 px-6 py-2 rounded-full">Final Score: ${percentage}%</div>
+                    </div>
+
+                    <!-- Answers Review Section -->
+                    <div class="text-left bg-slate-50 p-4 md:p-8 rounded-2xl border border-slate-200 mb-10 shadow-inner h-[500px] overflow-y-auto">
+                        <h3 class="font-bold text-2xl text-slate-800 mb-6 pb-4 border-b border-slate-200">Review Your Answers</h3>
+                        <div class="space-y-6">
+                            ${Q.map((q, i) => {
+                                const ua = userAnswers[i];
+                                const isCorrect = ua.isCorrect;
+                                return `
+                                <div class="p-5 rounded-xl border ${isCorrect ? 'bg-white border-green-200 shadow-sm' : 'bg-red-50 border-red-200'}">
+                                    <div class="flex items-start mb-3">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold mr-3 mt-0.5 ${isCorrect ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${i+1}</span>
+                                        <p class="font-semibold text-slate-800 text-lg leading-snug">${q.q}</p>
+                                    </div>
+                                    
+                                    <div class="ml-9 space-y-2">
+                                        <p class="text-sm ${isCorrect ? 'text-green-700' : 'text-red-700'}">
+                                            <span class="font-bold">Your Answer:</span> ${q.o[ua.selectedOption]}
+                                        </p>
+                                        ${!isCorrect ? `
+                                        <p class="text-sm text-green-700">
+                                            <span class="font-bold">Correct Answer:</span> ${q.o[q.a]}
+                                        </p>` : ''}
+                                        
+                                        <div class="mt-3 text-sm text-slate-600 bg-white/60 p-3 rounded-lg border border-slate-100 shadow-sm">
+                                            <span class="font-semibold text-slate-500 text-xs uppercase tracking-wider block mb-1">Explanation</span>
+                                            ${q.e}
+                                        </div>
+                                    </div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-4">
+                        <button onclick="startQuiz()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition transform hover:-translate-y-1">
+                            ↻ Retake Version 2
+                        </button>
+                    </div>
+                </div>
+            `;
+            appDiv.innerHTML = html;
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
